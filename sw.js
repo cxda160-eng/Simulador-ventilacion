@@ -1,6 +1,6 @@
 // Simulador de Ventilación Neonatal - funcionamiento sin conexión
 // Cambiá VERSION en cada actualización para que los celulares bajen la nueva.
-const VERSION = "s18";
+const VERSION = "s19";
 const CACHE = "simvent-" + VERSION;
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png",
   "./img/rx-sala-tet.jpg", "./img/rx-neumotorax.jpg", "./eval/eval.css", "./eval/sim-casos.js", "./eval/refs.js", "./eval/casos-m1.js", "./eval/casos-m2.js", "./eval/casos-m3.js", "./eval/casos-m45.js", "./eval/casos-m6.js", "./eval/casos-m7.js", "./eval/casos-m8.js", "./eval/casos-m9.js", "./eval/recursos.js", "./eval/motor.js"];

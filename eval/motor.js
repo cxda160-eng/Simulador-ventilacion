@@ -20,7 +20,7 @@ const resLabel=p=>p>=80?['Excelente','ok']:p>=60?['Aprobado','mid']:['Repasar','
 const refLink=k=>{const r=E.refs[k];if(!r)return esc(k);const u=r.doi?'https://doi.org/'+r.doi:r.url;return `${esc(r.c)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${r.doi?'doi:'+esc(r.doi):'enlace'}</a>`:''}`};
 const evBadge=k=>`<span class="evb ev${k}" title="${esc(EVL[k][1])}">${esc(EVL[k][0])}</span>`;
 const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const figs=a=>!a||!a.length?'':`<div class="ev-figs">${a.map(f=>`<figure class="ev-fig"><a href="${esc(f.s)}" target="_blank" rel="noopener"><img src="${esc(f.s)}" alt="${esc(f.t)}" loading="lazy"></a><figcaption>${esc(f.t)}${f.nota?` <span class="ev-fnota">${esc(f.nota)}</span>`:''}</figcaption></figure>`).join('')}</div>`;
+const figs=a=>!a||!a.length?'':`<details class="ev-rx"><summary>🩻 Mostrar ${a.length>1?'las radiografías':'la radiografía'} (instructor)</summary><div class="ev-figs">${a.map(f=>`<figure class="ev-fig"><a href="${esc(f.s)}" target="_blank" rel="noopener"><img src="${esc(f.s)}" alt="${esc(f.t)}" loading="lazy"></a><figcaption>${esc(f.t)}${f.nota?` <span class="ev-fnota">${esc(f.nota)}</span>`:''}</figcaption></figure>`).join('')}</div></details>`;
 const tiles=o=>`<div class="ev-tiles">${Object.entries(o).map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
 
 /* ---------- vistas ---------- */
