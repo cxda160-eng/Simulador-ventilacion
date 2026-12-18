@@ -353,9 +353,9 @@ ev_postcx_2:{caso:'postcx',et:2,n:'Caso evaluable · posoperatorio cardíaco · 
 /* ---- Módulo 9 · Reanimación neonatal (examen) ---- */
 ev_hidrops29_2:{caso:'hidrops29',et:3,n:'Examen RCP · hidrops 29 sem · UTIN, deterioro agudo',
  desc:'<b>40 min de vida, hidrops inmune, hemorragia pulmonar.</b> A/C por presión PIP 20, PEEP 8, FR 50, FiO₂ 60 %, surfactante dado: SpO₂ ~92 %.',
- learn:'Instructor: tocá «Obstrucción del tubo» para el evento (el VT cae con la PIP igual). Tras resolverla, activá «Neumotórax». Recorré DONER completo.',
+ learn:'Instructor: tocá «Obstrucción del tubo» para el evento (el VT cae a ~1,8 mL/kg con la PIP igual, la pCO₂ supera 120 y la FC baja a ~85). Tras resolverla, activá «Neumotórax»: caen la SpO₂ y la PA con bradicardia. Recorré DONER completo. El monitor multiparamétrico está debajo de los bucles.',
  ref:'Simulacro M. Viale; AHA/AAP 2025.',
- kg:1.5,cpk:1.6,R:130,mOpen:7,mW:1.2,mOver:12,sh0:.69,pphn:.05,vdk:3.8,vco2:9,hco3:22,drive:0,rrP:50,bp:32,leak:.05,ev0:['hem'],
+ kg:1.5,cpk:1.6,R:130,mOpen:7,mW:1.2,mOver:12,sh0:.69,pphn:.05,vdk:3.8,vco2:9,hco3:22,hr0:150,temp:36.6,drive:0,rrP:50,bp:32,leak:.05,ev0:['hem'],
  goal:{co2:[45,55],sat:[90,94],vt:[4.5,6.5],vthf:[1.5,2.5],fio2:50},
  start:ST({peep:8,pip:20,ti:.35,rr:50,fio2:60,vt:6,pmax:25,hfMap:12,f:12,vthf:2,ampMax:40,ie:2,amp:28}),t:{co2:52,sat:92,vt:6}}
 };
