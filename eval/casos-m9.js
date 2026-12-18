@@ -11,13 +11,16 @@ pres:{
  'Paciente':'RN varón, 29 semanas, peso estimado 1500 g (con hidrops)',
  'Antecedente materno':'Aloinmunización Rh con títulos altos; 2 transfusiones intrauterinas',
  'Hallazgos prenatales':'Ascitis fetal; monitoreo fetal con patrón sinusoidal (anemia fetal grave)',
+ 'Doppler fetal':'ACM: velocidad pico sistólica ≥ 1,5 MoM, con índice de pulsatilidad disminuido por vasodilatación cerebral · Relación cerebro-placentaria (IP de ACM / IP de arteria umbilical) < 1, con arteria umbilical normal · Ductus venoso: onda a disminuida o reversa, por descompensación cardíaca',
  'Parto':'Cesárea de urgencia',
  'Al nacer':'Sin llanto ni respiración, hipotónico, pálido y edematoso · FC 70 lpm',
  'Modo':'Examen grupal: las respuestas correctas y las explicaciones se ven al entregar'},
+img:[{s:'img/rx-hidrops.jpg',t:'Aspecto radiológico del hidrops: edema generalizado de partes blandas, opacidad difusa de ambos campos pulmonares y abdomen distendido.',nota:'Imagen ilustrativa, de otro paciente.'}],
 inicial:'Se avisa del nacimiento de un prematuro de 29 semanas con hidrops inmune. El equipo tiene unos minutos para el briefing. Después nace deprimido y hay que reanimarlo en sala de partos. Más tarde, ya ventilado en la UTIN, se deteriora de forma brusca.',
 obj:['Anticipar el material y los hemoderivados de un parto con hidrops inmune.','Aplicar el algoritmo de reanimación neonatal hasta compresiones y adrenalina.','Reconocer que la ascitis a tensión impide ventilar y debe drenarse antes de seguir.','Manejar la hemorragia pulmonar en sala de partos.','Recorrer DONER completo ante el deterioro agudo de un RN ventilado.','Interpretar curvas del respirador, gases y ecografía pulmonar en el neumotórax.'],
 etapas:[
 {t:'Etapa 1 · Briefing y primeros minutos en sala de partos',d:{'0:00':'Pálido, edematoso, hipotónico, sin respiración · FC 70','0:30':'FC 60 · el tórax casi no se expande · abdomen distendido y tenso'},
+img:[{s:'img/rx-tet-sala.jpg',t:'Control de la posición del tubo después de intubar: mirá la punta del TET respecto de las clavículas y los cuerpos vertebrales, y la simetría de la aireación de ambos campos.',nota:'Imagen ilustrativa, de otro paciente: el abdomen tiene gas normal y no muestra ascitis.'}],
 q:[
 {id:'q1',tema:'Briefing: hemoderivados',p:'En el briefing, ¿qué sangre debe estar lista antes del parto?',
 o:['Sangre del grupo del bebé, Rh positivo, cruzada con la del bebé al nacer','Glóbulos rojos O Rh negativo, compatibles con el suero materno','Plasma fresco del grupo AB para corregir la coagulopatía','Albúmina al 5 % como expansor de volumen inicial'],ok:1,

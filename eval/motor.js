@@ -20,6 +20,7 @@ const resLabel=p=>p>=80?['Excelente','ok']:p>=60?['Aprobado','mid']:['Repasar','
 const refLink=k=>{const r=E.refs[k];if(!r)return esc(k);const u=r.doi?'https://doi.org/'+r.doi:r.url;return `${esc(r.c)}${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${r.doi?'doi:'+esc(r.doi):'enlace'}</a>`:''}`};
 const evBadge=k=>`<span class="evb ev${k}" title="${esc(EVL[k][1])}">${esc(EVL[k][0])}</span>`;
 const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const figs=a=>!a||!a.length?'':`<div class="ev-figs">${a.map(f=>`<figure class="ev-fig"><a href="${esc(f.s)}" target="_blank" rel="noopener"><img src="${esc(f.s)}" alt="${esc(f.t)}" loading="lazy"></a><figcaption>${esc(f.t)}${f.nota?` <span class="ev-fnota">${esc(f.nota)}</span>`:''}</figcaption></figure>`).join('')}</div>`;
 const tiles=o=>`<div class="ev-tiles">${Object.entries(o).map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
 
 /* ---------- vistas ---------- */
@@ -92,7 +93,7 @@ function renderCaso(c){
    <section class="card ev-head"><span class="ev-meta"><span class="mod m${c.mod}">M${c.mod} · ${esc(MODS[c.mod])}</span><span class="niv ${c.nivel}">${NIV[c.nivel]}</span></span>
    <h2 class="ev-t">${esc(c.titulo)}</h2><p class="info">${esc(c.sub)} · ${c.etapas.length} etapas · ${F.length} preguntas</p></section>`;
   if(!cur||cur.fin===undefined&&cur.i==null){
-    V.innerHTML=head+`<section class="card"><h2>A · Presentación</h2>${tiles(c.pres)}</section>
+    V.innerHTML=head+`<section class="card"><h2>A · Presentación</h2>${tiles(c.pres)}${figs(c.img)}</section>
     <section class="card"><h2>B · Situación inicial</h2><p class="ev-p">${esc(c.inicial)}</p></section>
     <section class="card"><h2>C · Objetivos de aprendizaje</h2><ul class="ev-obj">${c.obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></section>
     ${c.examen?`<section class="card"><h2>Modo examen grupal</h2><p class="ev-p">El grupo responde cada pregunta en conjunto: se puede cambiar la respuesta hasta pasar a la siguiente. Las respuestas correctas, el puntaje y las explicaciones aparecen al entregar, para discutirlas entre todos.</p></section>`:''}
@@ -104,7 +105,7 @@ function renderCaso(c){
     V.innerHTML=head+`<section class="card ev-prog"><div class="ev-pl"><span>Pregunta ${cur.i+1} de ${F.length}</span><span>Etapa ${it.e+1} de ${c.etapas.length}</span><span>${c.examen?Object.keys(cur.ans).length+' respondidas':Object.values(cur.ans).filter(x=>x.ok).length+' correctas'}</span></div>
       <div class="ev-bar"><i style="width:${(cur.i+(a?1:0))/F.length*100}%"></i></div>
       <div class="ev-dots">${F.map((f,i)=>{const r=cur.ans[f.q.id];return `<i class="${i===cur.i?'cur':r?(c.examen?'done':(r.ok?'ok':'bad')):''}"></i>`}).join('')}</div></section>
-     <section class="card"><h2>${esc(et.t)}</h2>${tiles(et.d)}${et.sim?`<button class="btn2 ev-simst" data-sim="${et.sim}">🫁 Ver esta etapa en el simulador</button>`:''}
+     <section class="card"><h2>${esc(et.t)}</h2>${tiles(et.d)}${figs(et.img)}${et.sim?`<button class="btn2 ev-simst" data-sim="${et.sim}">🫁 Ver esta etapa en el simulador</button>`:''}
       ${prev.length?`<details class="ev-prev"><summary>Datos de las etapas anteriores</summary>${prev.map(p=>`<h4>${esc(p.t)}</h4>${tiles(p.d)}`).join('')}<h4>Presentación</h4>${tiles(c.pres)}</details>`:`<details class="ev-prev"><summary>Ver la presentación del caso</summary>${tiles(c.pres)}</details>`}</section>
      <section class="card"><p class="ev-tema">${esc(q.tema)}</p><p class="ev-q">${esc(q.p)}</p>
       <div class="ev-ops">${ord.map((oi,k)=>{const L='ABCDE'[k];let cls='';if(a){if(c.examen)cls=oi===a.sel?'sel':'';else if(oi===q.ok)cls='ok';else if(oi===a.sel)cls='bad';else cls='dim'}
