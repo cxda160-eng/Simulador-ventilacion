@@ -15,12 +15,11 @@ pres:{
  'Parto':'Cesárea de urgencia',
  'Al nacer':'Sin llanto ni respiración, hipotónico, pálido y edematoso · FC 70 lpm',
  'Modo':'Examen grupal: las respuestas correctas y las explicaciones se ven al entregar'},
-img:[{s:'img/rx-hidrops.jpg',t:'Aspecto radiológico del hidrops: edema generalizado de partes blandas, opacidad difusa de ambos campos pulmonares y abdomen distendido.',nota:'Imagen ilustrativa, de otro paciente.'}],
 inicial:'Se avisa del nacimiento de un prematuro de 29 semanas con hidrops inmune. El equipo tiene unos minutos para el briefing. Después nace deprimido y hay que reanimarlo en sala de partos. Más tarde, ya ventilado en la UTIN, se deteriora de forma brusca.',
 obj:['Anticipar el material y los hemoderivados de un parto con hidrops inmune.','Aplicar el algoritmo de reanimación neonatal hasta compresiones y adrenalina.','Reconocer que la ascitis a tensión impide ventilar y debe drenarse antes de seguir.','Manejar la hemorragia pulmonar en sala de partos.','Recorrer DONER completo ante el deterioro agudo de un RN ventilado.','Interpretar curvas del respirador, gases y ecografía pulmonar en el neumotórax.'],
 etapas:[
 {t:'Etapa 1 · Briefing y primeros minutos en sala de partos',d:{'0:00':'Pálido, edematoso, hipotónico, sin respiración · FC 70','0:30':'FC 60 · el tórax casi no se expande · abdomen distendido y tenso'},
-img:[{s:'img/rx-tet-sala.jpg',t:'Control de la posición del tubo después de intubar: mirá la punta del TET respecto de las clavículas y los cuerpos vertebrales, y la simetría de la aireación de ambos campos.',nota:'Imagen ilustrativa, de otro paciente: el abdomen tiene gas normal y no muestra ascitis.'}],
+img:[{s:'img/rx-sala-tet.jpg',t:'Radiografía de control después de intubar en sala de partos: opacidad difusa de ambos campos pulmonares y edema generalizado de partes blandas, propios del hidrops. Evaluá la posición de la punta del TET respecto de las clavículas y los cuerpos vertebrales, y la simetría de la aireación.'}],
 q:[
 {id:'q1',tema:'Briefing: hemoderivados',p:'En el briefing, ¿qué sangre debe estar lista antes del parto?',
 o:['Sangre del grupo del bebé, Rh positivo, cruzada con la del bebé al nacer','Glóbulos rojos O Rh negativo, compatibles con el suero materno','Plasma fresco del grupo AB para corregir la coagulopatía','Albúmina al 5 % como expansor de volumen inicial'],ok:1,
@@ -66,7 +65,8 @@ exp:'Con anemia grave y palidez persistente se da sangre O Rh negativo, 10 mL/kg
 no:['No corrige la anemia y puede sobrecargar al hidrópico.',null,'Se realiza en UTIN, una vez estabilizado.','La demora es peligrosa: para eso se preparó O Rh negativo.'],
 base:'Anemia grave al nacer: sangre O Rh negativo, volumen moderado, ritmo controlado.',ev:'E',refs:['aha2025','connors2021']}
 ]},
-{sim:'ev_hidrops29_2',t:'Etapa 2 · UTIN, 40 minutos de vida: deterioro agudo',d:{'Antes del evento':'A/C por presión PIP 20, PEEP 8, FR 50, FiO₂ 60 % · surfactante dado · FC 150 · SpO₂ 92 %','Evento':'En 30 s: SpO₂ 68 %, FC 80','Curvas':'VT 6 → 2,5 mL/kg con PIP sin cambios; el flujo espiratorio no vuelve a cero','Gases':'pH 7,02 · pCO₂ 92 · pO₂ 36 · HCO₃⁻ 22 · EB −9 · lactato 8'},
+{sim:'ev_hidrops29_2',t:'Etapa 2 · UTIN, 40 minutos de vida: deterioro agudo',
+img:[{s:'img/rx-neumotorax.jpg',t:'Radiografía durante el evento: hiperlucidez del hemitórax derecho con colapso del pulmón y desplazamiento del mediastino. Mostrala al grupo recién después de que recorran DONER.',nota:'Imagen ilustrativa, de otro paciente.'}],d:{'Antes del evento':'A/C por presión PIP 20, PEEP 8, FR 50, FiO₂ 60 % · surfactante dado · FC 150 · SpO₂ 92 %','Evento':'En 30 s: SpO₂ 68 %, FC 80','Curvas':'VT 6 → 2,5 mL/kg con PIP sin cambios; el flujo espiratorio no vuelve a cero','Gases':'pH 7,02 · pCO₂ 92 · pO₂ 36 · HCO₃⁻ 22 · EB −9 · lactato 8'},
 q:[
 {id:'q9',tema:'Interpretar las curvas',p:'Con la misma PIP, el VT cae de 6 a 2,5 mL/kg y el flujo espiratorio no vuelve a cero. ¿Qué sugiere?',
 o:['Fuga grande alrededor del tubo endotraqueal','Resistencia alta: tubo obstruido','Falla del mezclador de oxígeno del equipo','Sobredistensión por una PEEP excesiva de 8'],ok:1,
