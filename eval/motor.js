@@ -79,7 +79,7 @@ function progHTML(){
   const hist=[...st.hist].reverse().slice(0,30);
   return `<section class="card"><h2>Progreso por módulo</h2>${mods}</section>
   <section class="card"><h2>Errores frecuentes</h2>${top.length?`<ul class="ev-err">${top.map(x=>`<li><b>${esc(x.tema)}</b> <span class="cnt">${x.n}×</span><br><button class="lnk" data-open="${x.id}">${esc(x.t)}</button></li>`).join('')}</ul>`:'<p class="info">Todavía no hay errores registrados.</p>'}</section>
-  <section class="card"><h2>Historial</h2>${hist.length?`<table class="ev-tab"><tr><th>Fecha</th><th>Caso</th><th>Puntaje</th></tr>${hist.map(h=>{const c=byId(h.id);return `<tr><td>${fecha(h.t)}</td><td><button class="lnk" data-open="${h.id}">${esc(c?c.titulo:h.id)}</button>${h.nombre?`<br><small>${esc(h.nombre)}</small>`:''}</td><td><span class="sc ${resLabel(h.score)[1]}">${h.score}</span></td></tr>`}).join('')}</table>`:'<p class="info">Sin intentos todavía.</p>'}
+  <section class="card"><h2>Historial</h2>${hist.length?`<table class="ev-tab"><tr><th>Fecha</th><th>Caso</th><th>Puntaje</th></tr>${hist.map(h=>{const c=byId(h.id);return `<tr><td>${fecha(h.t)}</td><td><button class="lnk" data-open="${h.id}">${esc(c?c.titulo:h.id)}</button></td><td><span class="sc ${resLabel(h.score)[1]}">${h.score}</span></td></tr>`}).join('')}</table>`:'<p class="info">Sin intentos todavía.</p>'}
   ${hist.length?'<button class="btn2" id="evClear">Borrar historial</button>':''}<p class="info">El historial se guarda solo en este dispositivo.</p></section>`;
 }
 function openCase(id){if(st.cur&&st.cur.id===id&&st.cur.fin)st.cur=null;st.view={id};save();if(view!=='casos'){setView('casos');return}history.replaceState(null,'',`#casos/${id}`);renderCasos();window.scrollTo(0,0)}
@@ -95,7 +95,7 @@ function renderCaso(c){
     V.innerHTML=head+`<section class="card"><h2>A · Presentación</h2>${tiles(c.pres)}</section>
     <section class="card"><h2>B · Situación inicial</h2><p class="ev-p">${esc(c.inicial)}</p></section>
     <section class="card"><h2>C · Objetivos de aprendizaje</h2><ul class="ev-obj">${c.obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></section>
-    ${c.examen?`<section class="card"><h2>Modo examen</h2><p class="ev-p">Respondé todas las preguntas: podés cambiar tu respuesta hasta pasar a la siguiente. Las respuestas correctas, el puntaje y las explicaciones aparecen al terminar.</p>${cur?`<p class="info">Estudiante: <b>${esc(cur.nombre||'')}</b></p>`:`<input id="evNom" class="ev-in" placeholder="Nombre y apellido del estudiante" autocomplete="off">`}</section>`:''}
+    ${c.examen?`<section class="card"><h2>Modo examen grupal</h2><p class="ev-p">El grupo responde cada pregunta en conjunto: se puede cambiar la respuesta hasta pasar a la siguiente. Las respuestas correctas, el puntaje y las explicaciones aparecen al entregar, para discutirlas entre todos.</p></section>`:''}
     <div class="ev-act"><button class="btn" id="evStart">${cur?'Continuar':c.examen?'Comenzar el examen':'Comenzar el caso'}</button>${c.sim?`<button class="btn2" id="evSim">Abrir en el simulador</button>`:''}</div>`;
   }else if(cur.fin){V.innerHTML=head+resHTML(c,cur);}
   else{
@@ -115,7 +115,7 @@ function renderCaso(c){
     const nx=$('evNext');if(nx)nx.onclick=()=>{if(cur.i+1<F.length){cur.i++}else{if(c.examen&&!confirm('¿Entregar el examen? Después no podrás cambiar las respuestas.'))return;finish(c,cur)}save();renderCaso(c);window.scrollTo(0,0)};
   }
   $('evBack').onclick=()=>{st.view=null;save();history.replaceState(null,'','#casos');renderCasos();window.scrollTo(0,0)};
-  const sb=$('evStart');if(sb)sb.onclick=()=>{if(!cur&&c.examen){const n=($('evNom')||{}).value||'';if(!n.trim()){alert('Escribí el nombre y apellido del estudiante.');return}start(c);st.cur.nombre=n.trim()}else if(!cur)start(c);else if(cur.i==null)cur.i=0;save();renderCaso(c);window.scrollTo(0,0)};
+  const sb=$('evStart');if(sb)sb.onclick=()=>{if(!cur)start(c);else if(cur.i==null)cur.i=0;save();renderCaso(c);window.scrollTo(0,0)};
   V.querySelectorAll('.evSimB,#evSim').forEach(b=>b.onclick=()=>goSim(c.sim));
   V.querySelectorAll('.ev-simst').forEach(b=>b.onclick=()=>goSim(b.dataset.sim));
   const rp=$('evRep');if(rp)rp.onclick=()=>{if(c.examen){st.cur=null;save();renderCaso(c);window.scrollTo(0,0);return}start(c);save();renderCaso(c);window.scrollTo(0,0)};
@@ -136,13 +136,13 @@ function fbHTML(q,a,ord){
 function finish(c,cur){
   const F=flat(c),nc=F.filter(f=>cur.ans[f.q.id]&&cur.ans[f.q.id].ok).length,score=Math.round(nc*100/F.length);
   cur.fin=true;cur.score=score;cur.nc=nc;cur.t1=Date.now();
-  st.hist.push({id:c.id,t:Date.now(),score,nc,n:F.length,nombre:cur.nombre||undefined,wrong:F.filter(f=>!(cur.ans[f.q.id]&&cur.ans[f.q.id].ok)).map(f=>f.q.id)});
+  st.hist.push({id:c.id,t:Date.now(),score,nc,n:F.length,wrong:F.filter(f=>!(cur.ans[f.q.id]&&cur.ans[f.q.id].ok)).map(f=>f.q.id)});
   if(st.hist.length>300)st.hist=st.hist.slice(-300);
 }
 function resHTML(c,cur){
   const F=flat(c),pts=100/F.length,[lab,cls]=resLabel(cur.score);
   const wrong=F.filter(f=>!cur.ans[f.q.id].ok);
-  return `${c.examen?`<section class="card"><h2>Resultado del examen</h2><p class="ev-p">Estudiante: <b>${esc(cur.nombre||'')}</b> · ${fecha(cur.t1||Date.now())}</p></section>`:''}<section class="card ev-res"><div class="ev-score ${cls}"><b>${cur.score}</b><span>/ 100</span></div>
+  return `${c.examen?`<section class="card"><h2>Resultado del examen</h2><p class="ev-p">${fecha(cur.t1||Date.now())} · repasar cada pregunta con el grupo.</p></section>`:''}<section class="card ev-res"><div class="ev-score ${cls}"><b>${cur.score}</b><span>/ 100</span></div>
    <p class="ev-rl"><span class="sc ${cls}">${lab}</span> · ${cur.nc} de ${F.length} correctas (${Math.round(cur.nc/F.length*100)} %) · ${fx1(pts)} puntos por pregunta</p></section>
    <section class="card"><h2>Puntaje por pregunta</h2><table class="ev-tab"><tr><th>#</th><th>Tema</th><th>Puntos</th></tr>
    ${F.map((f,i)=>{const a=cur.ans[f.q.id];return `<tr><td>${i+1}</td><td>${a.ok?'✓':'✗'} ${esc(f.q.tema)}</td><td>${a.ok?fx1(pts):'0'}</td></tr>`}).join('')}</table></section>

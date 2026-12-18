@@ -6,14 +6,14 @@ const E=window.EVAL=window.EVAL||{refs:{},casos:[],glos:[],modos:[]};
 E.casos.push({
 id:'hidrops29',mod:9,mods:[9,7,2],nivel:'intermedio',examen:true,sim:'ev_hidrops29_2',
 titulo:'Examen de RCP neonatal: hidrops por aloinmunización Rh, 29 semanas',
-sub:'Caso de examen en dos etapas: reanimación en sala de partos con ascitis a tensión y hemorragia pulmonar, y deterioro agudo en UTIN resuelto con DONER. Caso: Miriam Viale',
+sub:'Examen práctico grupal en dos etapas: reanimación en sala de partos con ascitis a tensión y hemorragia pulmonar, y deterioro agudo en UTIN resuelto con DONER. Caso: Miriam Viale',
 pres:{
  'Paciente':'RN varón, 29 semanas, peso estimado 1500 g (con hidrops)',
  'Antecedente materno':'Aloinmunización Rh con títulos altos; 2 transfusiones intrauterinas',
  'Hallazgos prenatales':'Ascitis fetal; monitoreo fetal con patrón sinusoidal (anemia fetal grave)',
  'Parto':'Cesárea de urgencia',
  'Al nacer':'Sin llanto ni respiración, hipotónico, pálido y edematoso · FC 70 lpm',
- 'Modo':'Examen: las respuestas correctas y las explicaciones se ven al terminar'},
+ 'Modo':'Examen grupal: las respuestas correctas y las explicaciones se ven al entregar'},
 inicial:'Se avisa del nacimiento de un prematuro de 29 semanas con hidrops inmune. El equipo tiene unos minutos para el briefing. Después nace deprimido y hay que reanimarlo en sala de partos. Más tarde, ya ventilado en la UTIN, se deteriora de forma brusca.',
 obj:['Anticipar el material y los hemoderivados de un parto con hidrops inmune.','Aplicar el algoritmo de reanimación neonatal hasta compresiones y adrenalina.','Reconocer que la ascitis a tensión impide ventilar y debe drenarse antes de seguir.','Manejar la hemorragia pulmonar en sala de partos.','Recorrer DONER completo ante el deterioro agudo de un RN ventilado.','Interpretar curvas del respirador, gases y ecografía pulmonar en el neumotórax.'],
 etapas:[
