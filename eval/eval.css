@@ -79,3 +79,7 @@ body:not([data-view="sim"]) #bPlay,body:not([data-view="sim"]) #bSlow,body:not([
 .evlink{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--acc);color:#fff!important;font-weight:800;font-size:13px;text-decoration:none;text-align:center}
 .ev-simst{width:100%;margin-top:8px}
 .niv.experto{background:#2b1a52;color:#fff}
+
+.ev-op.sel{border-color:var(--acc);background:var(--acc-s)}.ev-op.sel .L{background:var(--acc);color:#fff}
+.ev-dots i.done{background:var(--acc-s);box-shadow:inset 0 0 0 2px var(--acc)}
+.niv.examen{background:var(--acc);color:#fff}

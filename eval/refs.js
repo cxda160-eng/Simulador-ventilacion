@@ -56,6 +56,8 @@ const R={
   hoffman2003:{c:'Hoffman TM, Wernovsky G, Atz AM, et al. Efficacy and safety of milrinone in preventing low cardiac output syndrome in infants and children after corrective surgery for congenital heart disease (PRIMACORP). Circulation 2003;107:996–1002.',doi:'10.1161/01.cir.0000051365.81920.28',tipo:'Ensayo aleatorizado doble ciego'},
   gaies2010:{c:'Gaies MG, Gurney JG, Yen AH, et al. Vasoactive-inotropic score as a predictor of morbidity and mortality in infants after cardiopulmonary bypass. Pediatr Crit Care Med 2010;11:234–238.',doi:'10.1097/PCC.0b013e3181b806fc',tipo:'Cohorte retrospectiva'},
   zuppa2006:{c:'Zuppa AF, Nicolson SC, Adamson PC, et al. Population pharmacokinetics of milrinone in neonates with hypoplastic left heart syndrome undergoing stage I reconstruction. Anesth Analg 2006;102:1062–1069. PMID 16551899.',tipo:'Estudio farmacocinético aleatorizado'}
+  ,connors2021:{c:'Connors J, Rosen O. Neonatal hydrops simulation model: a technical report. Cureus 2021;13(2):e13535.',doi:'10.7759/cureus.13535',tipo:'Reporte técnico de simulación'},
+  raimondi2016:{c:'Raimondi F, Rodriguez Fanjul J, Aversa S, y col.; LUCI Protocol Study Group. Lung ultrasound for diagnosing pneumothorax in the critically ill neonate. J Pediatr 2016;175:74–78.e1.',doi:'10.1016/j.jpeds.2016.04.018',tipo:'Estudio diagnóstico multicéntrico'}
 };
 Object.assign(E.refs,R);
 })();
