@@ -94,3 +94,13 @@ body:not([data-view="sim"]) #bPlay,body:not([data-view="sim"]) #bSlow,body:not([
 .ev-rx>summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);list-style:none}
 .ev-rx>summary::-webkit-details-marker{display:none}
 .ev-rx[open]>summary{margin-bottom:4px}
+
+/* Cuenta y versión completa */
+.ev-item.lock{opacity:.78;border-style:dashed}.niv.pago{background:var(--acc-s);color:var(--acc)}
+#dlgCuenta{border:0;border-radius:18px;padding:18px;width:min(420px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 12px 50px rgba(0,0,0,.4)}
+#dlgCuenta::backdrop{background:rgba(10,8,20,.55)}
+#dlgCuenta h2{font-size:17px;margin:0 0 6px}#dlgCuenta p{font-size:13.5px;line-height:1.45;margin:6px 0}
+#dlgCuenta form{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#dlgCuenta input{padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+#dlgCuenta .btn,#dlgCuenta .btn2{width:100%;margin-top:6px}#dlgCuenta .fila{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+#dlgCuenta .msg{font-weight:700;color:var(--bad)}#dlgCuenta .msg.ok{color:var(--ok)}

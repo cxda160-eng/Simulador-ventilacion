@@ -13,6 +13,7 @@ let st={hist:[],cur:null};
 try{const s=JSON.parse(localStorage.getItem(LS));if(s&&Array.isArray(s.hist))st=s}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
 const byId=id=>E.casos.find(c=>c.id===id);
+const bloq=()=>(E.cat||[]).filter(c=>!byId(c.id)); // casos de la versión completa sin licencia
 const flat=c=>{const L=[];c.etapas.forEach((e,ei)=>e.q.forEach(q=>L.push({e:ei,q})));return L};
 const best=id=>{const h=st.hist.filter(x=>x.id===id);return h.length?Math.max(...h.map(x=>x.score)):null};
 const fecha=t=>new Date(t).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit'})+' '+new Date(t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
@@ -49,8 +50,9 @@ function renderCasos(){
   if(st.view&&st.view.id&&byId(st.view.id))return renderCaso(byId(st.view.id));
   const V=$('vCasos');
   const done=new Set(st.hist.map(h=>h.id));
-  const L=E.casos.filter(c=>(filt.mod==='0'||c.mods.includes(+filt.mod))&&(!filt.niv||c.nivel===filt.niv));
-  const tot=E.casos.length,nd=E.casos.filter(c=>done.has(c.id)).length;
+  const pasa=c=>(filt.mod==='0'||c.mods.includes(+filt.mod))&&(!filt.niv||c.nivel===filt.niv);
+  const L=E.casos.filter(pasa).sort((a,b)=>a.mod-b.mod),B=bloq().filter(pasa);
+  const tot=E.casos.length+bloq().length,nd=E.casos.filter(c=>done.has(c.id)).length;
   const avg=nd?Math.round(E.casos.filter(c=>done.has(c.id)).reduce((s,c)=>s+best(c.id),0)/nd):0;
   V.innerHTML=`<section class="card">
     <div class="ev-seg"><button class="${sub.casos==='lib'?'on':''}" data-s="lib">Biblioteca</button><button class="${sub.casos==='prog'?'on':''}" data-s="prog">Mi progreso</button></div>
@@ -62,17 +64,19 @@ function renderCasos(){
     <div class="ev-list">${L.map(c=>{const b=best(c.id),n=flat(c).length,cur=st.cur&&st.cur.id===c.id;
       return `<button class="ev-item" data-id="${c.id}"><span class="ev-meta"><span class="mod m${c.mod}">M${c.mod} · ${esc(MODS[c.mod])}</span><span class="niv ${c.nivel}">${NIV[c.nivel]}</span>${c.examen?'<span class="niv examen">Examen</span>':''}</span>
       <b>${esc(c.titulo)}</b><small>${esc(c.sub)}</small>
-      <span class="ev-meta2">${c.etapas.length} etapas · ${n} preguntas${b!=null?` · <span class="sc ${resLabel(b)[1]}">mejor ${b}/100</span>`:''}${cur?' · <span class="sc mid">en curso</span>':''}</span></button>`}).join('')||'<p class="info">No hay casos con ese filtro.</p>'}</div>
+      <span class="ev-meta2">${c.etapas.length} etapas · ${n} preguntas${b!=null?` · <span class="sc ${resLabel(b)[1]}">mejor ${b}/100</span>`:''}${cur?' · <span class="sc mid">en curso</span>':''}</span></button>`}).join('')}${B.map(c=>`<button class="ev-item lock" data-lock="${c.id}"><span class="ev-meta"><span class="mod m${c.mod}">M${c.mod} · ${esc(MODS[c.mod])}</span><span class="niv ${c.nivel}">${NIV[c.nivel]}</span><span class="niv pago">🔒 Versión completa</span></span>
+      <b>${esc(c.titulo)}</b><small>${esc(c.sub)}</small><span class="ev-meta2">${c.et} etapas · ${c.nq} preguntas</span></button>`).join('')}${L.length+B.length?'':'<p class="info">No hay casos con ese filtro.</p>'}</div>
     <p class="info">Cada caso evoluciona por etapas. Tras cada respuesta verás la explicación fisiopatológica, por qué las otras opciones no son correctas, el nivel de evidencia y la bibliografía.</p>
   </section>`);
   V.querySelectorAll('.ev-seg button').forEach(b=>b.onclick=()=>{sub.casos=b.dataset.s;renderCasos()});
-  V.querySelectorAll('.ev-item').forEach(b=>b.onclick=()=>openCase(b.dataset.id));
+  V.querySelectorAll('.ev-item[data-id]').forEach(b=>b.onclick=()=>openCase(b.dataset.id));
+  V.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>{if(window.__lic)window.__lic.abrir()});
   V.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCase(b.dataset.open));
   const fm=$('fMod'),fn=$('fNiv');if(fm)fm.onchange=()=>{filt.mod=fm.value;renderCasos()};if(fn)fn.onchange=()=>{filt.niv=fn.value;renderCasos()};
   const cl=$('evClear');if(cl)cl.onclick=()=>{if(confirm('¿Borrar todo el historial de casos de este dispositivo?')){st={hist:[],cur:null};save();renderCasos()}};
 }
 function progHTML(){
-  const mods=Object.keys(MODS).map(m=>{const cs=E.casos.filter(c=>c.mod===+m),d=cs.filter(c=>best(c.id)!=null);
+  const mods=Object.keys(MODS).map(m=>{const cs=[...E.casos,...bloq()].filter(c=>c.mod===+m),d=cs.filter(c=>best(c.id)!=null);
     return `<div class="ev-mrow"><span>M${m} · ${esc(MODS[m])}</span><span>${d.length}/${cs.length}</span><div class="ev-bar"><i style="width:${cs.length?d.length/cs.length*100:0}%"></i></div></div>`}).join('');
   // errores frecuentes por tema
   const cnt={};st.hist.forEach(h=>(h.wrong||[]).forEach(w=>{const c=byId(h.id);if(!c)return;const f=flat(c).find(x=>x.q.id===w);if(!f)return;const k=h.id+'|'+w;cnt[k]=cnt[k]||{n:0,tema:f.q.tema,id:h.id,t:c.titulo};cnt[k].n++}));
@@ -186,5 +190,7 @@ function renderRec(){
 document.querySelectorAll('#vnav button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='casos'&&view==='casos'){st.view=null;save()}setView(b.dataset.v)});
 window.addEventListener('hashchange',route);
 st.view=null;route();
-window.__eval={E,get st(){return st},setView,openCase,flat};
+// tras cargar o quitar el paquete de la versión completa
+function refrescar(){if(st.cur&&!byId(st.cur.id)&&view==='casos')st.view=null;if(view==='casos')renderCasos();else if(view==='recursos')renderRec()}
+window.__eval={E,refrescar,route,get st(){return st},setView,openCase,flat};
 })();

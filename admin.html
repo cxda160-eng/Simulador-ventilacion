@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Licencias · Simulador de Ventilación Neonatal</title>
+<style>
+:root{--bg:#f4f3fa;--card:#fff;--ink:#272640;--muted:#6c6a86;--line:#e4e1f0;--acc:#5b46d6;--ok:#1d8a63;--bad:#b5244d}
+@media (prefers-color-scheme:dark){:root{--bg:#13121b;--card:#1e1c2a;--ink:#ebe9f6;--muted:#a6a3c0;--line:#322f45;--acc:#8b79ea;--ok:#8fe0bf;--bad:#ffa3b9;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}main{max-width:820px;margin:0 auto;padding:14px}
+section{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}h1{font-size:19px}h2{font-size:16px;margin:0 0 8px}p{line-height:1.45}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;align-items:end}label{font-size:12.5px;font-weight:700;color:var(--muted);display:grid;gap:4px}
+input{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+button{border:0;border-radius:10px;padding:10px 12px;font-weight:800;background:var(--acc);color:#fff;cursor:pointer}button.s{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.m{color:var(--muted);font-size:13px}
+</style></head><body><main>
+<h1>Licencias del simulador</h1><p id="msg" class="m" role="status"></p>
+<section id="fuera"><button id="google">Ingresar con Google</button></section>
+<div id="dentro" hidden>
+<section><h2>Activar una venta</h2><form id="alta"><label>Email de la compra<input name="email" type="email" required></label><label>Código de Hotmart (opcional)<input name="compra" maxlength="60"></label><label>Vence (vacío = sin vencimiento)<input name="vence" type="date"></label><button>Activar licencia</button></form></section>
+<section><h2>Licencias <span id="n" class="m"></span></h2><input id="q" placeholder="Buscar por email o código" aria-label="Buscar"><div class="tw"><table><thead><tr><th>Email</th><th>Compra</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section><h2>Casos de la versión completa</h2><p class="m" id="paq"></p><input type="file" id="arch" accept="application/json" aria-label="Archivo del paquete"><p class="m">Elegí el archivo paquete-es.json. Reemplaza a los casos cargados.</p></section>
+<button class="s" id="salir">Cerrar sesión</button></div>
+</main><script type="module">
+import {FIREBASE_CONFIG, SDK, PAQUETE} from './eval/firebase-config.js';
+const [a, au, fs] = await Promise.all(['app','auth','firestore'].map(m => import(`${SDK}firebase-${m}.js`)));
+const app = a.initializeApp(FIREBASE_CONFIG, 'simulador'), auth = au.getAuth(app), db = fs.getFirestore(app), $ = id => document.getElementById(id);
+let L = [];
+const di = t => {$('msg').textContent = t};
+const intentar = f => async (...x) => {try{await f(...x)}catch(e){di(e.code === 'permission-denied' ? 'Esta cuenta no tiene permiso de administración.' : 'No se pudo completar: ' + (e.code || e.message))}};
+$('google').onclick = intentar(() => au.signInWithPopup(auth, new au.GoogleAuthProvider()));
+$('salir').onclick = () => au.signOut(auth);
+au.onAuthStateChanged(auth, intentar(async u => {
+  $('dentro').hidden = true; $('fuera').hidden = !!u; if(!u){di(''); return}
+  const adm = await fs.getDoc(fs.doc(db, 'simAdmins', u.uid));
+  if(!adm.exists()){$('fuera').hidden = false; di(`La cuenta ${u.email} no es administradora. Para habilitarla, creá en Firestore el documento simAdmins/${u.uid}.`); return}
+  di('Sesión: ' + u.email); $('dentro').hidden = false; await traer();
+}));
+async function traer(){
+  L = (await fs.getDocs(fs.collection(db, 'simLicencias'))).docs.map(d => ({email: d.id, ...d.data()})).sort((x,y) => (y.creada?.toMillis() || 0) - (x.creada?.toMillis() || 0));
+  const p = await fs.getDoc(fs.doc(db, 'simPaquetes', PAQUETE));
+  $('paq').textContent = p.exists() ? `Cargados: ${p.data().casos} casos, ${p.data().subido.toDate().toLocaleString('es-AR')}.` : 'Todavía no se cargó el paquete.';
+  tabla();
+}
+function tabla(){
+  const q = $('q').value.toLowerCase(), hoy = Date.now(), tb = $('tb'); tb.textContent = '';
+  $('n').textContent = `(${L.filter(l => l.activa && (!l.vence || l.vence.toMillis() > hoy)).length} activas)`;
+  for(const l of L.filter(l => (l.email + ' ' + (l.compra || '')).toLowerCase().includes(q))){
+    const venc = l.vence && l.vence.toMillis() < hoy, tr = tb.insertRow();
+    [l.email, l.compra || '–', l.vence ? l.vence.toDate().toLocaleDateString('es-AR') : 'Nunca'].forEach(t => {tr.insertCell().textContent = t});
+    const c = tr.insertCell(); c.textContent = !l.activa ? 'Desactivada' : venc ? 'Vencida' : 'Activa'; c.className = l.activa && !venc ? 'ok' : 'bad';
+    const b = document.createElement('button'); b.className = 's'; b.textContent = l.activa ? 'Desactivar' : 'Activar';
+    b.onclick = intentar(async () => {await fs.updateDoc(fs.doc(db, 'simLicencias', l.email), {activa: !l.activa}); await traer()}); tr.insertCell().append(b);
+  }
+}
+$('q').oninput = tabla;
+$('alta').onsubmit = e => {e.preventDefault(); intentar(async () => {
+  const f = e.target, email = f.email.value.trim().toLowerCase(), v = f.vence.value;
+  await fs.setDoc(fs.doc(db, 'simLicencias', email), {activa: true, vence: v ? fs.Timestamp.fromDate(new Date(v + 'T23:59:59')) : null, compra: f.compra.value.trim(), creada: fs.Timestamp.now()});
+  f.reset(); await traer(); di(`Licencia activa para ${email}.`);
+})()};
+$('arch').onchange = intentar(async e => {
+  const t = await e.target.files[0].text(), p = JSON.parse(t);
+  if(!Array.isArray(p.casos) || !p.casos.length || !p.sim) throw new Error('el archivo no es un paquete de casos');
+  await fs.setDoc(fs.doc(db, 'simPaquetes', PAQUETE), {json: t, casos: p.casos.length, subido: fs.Timestamp.now()});
+  await traer(); di('Casos cargados.');
+});
+</script></body></html>
